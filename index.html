@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YB Luxury Spa - Demo Integration</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "yb-gold": "#C5A059",
+              "yb-gold-dark": "#B08D45",
+              "yb-bg": "#F9F5F0",
+            },
+            fontFamily: {
+              sans: ["Montserrat", "sans-serif"],
+              serif: ["Playfair Display", "serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      .fade-in-up {
+        animation: fadeInUp 0.8s ease-out forwards;
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      @keyframes fadeInUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .delay-100 {
+        animation-delay: 0.1s;
+      }
+      .delay-200 {
+        animation-delay: 0.2s;
+      }
+      .delay-300 {
+        animation-delay: 0.3s;
+      }
+    </style>
+  </head>
+  <body class="bg-yb-bg text-gray-800 font-sans antialiased">
+    <nav
+      class="fixed w-full z-50 transition-all duration-300 bg-white/90 backdrop-blur-md shadow-sm"
+      id="navbar"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+          <div class="flex-shrink-0 flex items-center cursor-pointer">
+            <img
+              src="https://ybspa.vn/wp-content/uploads/cropped-vang-den-e1664182646629.png"
+              alt="YB Spa Logo"
+              class="h-12 w-auto"
+            />
+            <span
+              class="ml-3 font-serif text-2xl font-bold text-gray-800 tracking-wide"
+              >YB SPA</span
+            >
+          </div>
+
+          <div class="hidden md:flex space-x-8 items-center">
+            <a
+              href="#"
+              class="text-gray-600 hover:text-yb-gold font-medium transition duration-300"
+              >Trang chủ</a
+            >
+            <a
+              href="#services"
+              class="text-gray-600 hover:text-yb-gold font-medium transition duration-300"
+              >Dịch vụ</a
+            >
+            <a
+              href="#about"
+              class="text-gray-600 hover:text-yb-gold font-medium transition duration-300"
+              >Về chúng tôi</a
+            >
+            <a
+              href="#contact"
+              class="px-6 py-2.5 bg-yb-gold text-white font-semibold rounded-full hover:bg-yb-gold-dark transition duration-300 shadow-md transform hover:-translate-y-0.5"
+            >
+              Đặt lịch ngay
+            </a>
+          </div>
+
+          <div class="md:hidden flex items-center">
+            <button class="text-gray-600 hover:text-yb-gold focus:outline-none">
+              <i class="fas fa-bars text-2xl"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div
+      class="relative pt-20 pb-16 md:pt-32 md:pb-24 flex items-center min-h-[85vh]"
+      style="
+        background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.4)),
+          url('https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+        background-size: cover;
+        background-position: center;
+      "
+    >
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center text-white"
+      >
+        <h1
+          class="font-serif text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight fade-in-up"
+        >
+          Đánh Thức Vẻ Đẹp <br />
+          <span class="text-yb-gold italic">Tiềm Ẩn Của Bạn</span>
+        </h1>
+        <p
+          class="text-lg md:text-xl mb-10 text-gray-100 max-w-2xl mx-auto fade-in-up delay-100"
+        >
+          Trải nghiệm dịch vụ chăm sóc sắc đẹp đẳng cấp 5 sao tại hệ thống YB
+          Spa lớn nhất Việt Nam.
+        </p>
+        <div
+          class="flex flex-col sm:flex-row gap-4 justify-center fade-in-up delay-200"
+        >
+          <button
+            onclick="openChat()"
+            class="px-8 py-4 bg-yb-gold text-white font-bold rounded-full hover:bg-yb-gold-dark transition duration-300 shadow-lg transform hover:-translate-y-1 flex items-center justify-center gap-2"
+          >
+            <i class="fas fa-comments"></i> Tư vấn ngay
+          </button>
+          <button
+            class="px-8 py-4 bg-white/20 backdrop-blur-sm border border-white text-white font-bold rounded-full hover:bg-white hover:text-yb-gold transition duration-300 shadow-lg"
+          >
+            Xem bảng giá
+          </button>
+        </div>
+      </div>
+
+      <div
+        class="absolute bottom-0 left-0 w-full overflow-hidden leading-none rotate-180"
+      >
+        <svg
+          class="relative block w-[calc(100%+1.3px)] h-[60px]"
+          data-name="Layer 1"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 1200 120"
+          preserveAspectRatio="none"
+        >
+          <path
+            d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"
+            class="fill-yb-bg"
+          ></path>
+        </svg>
+      </div>
+    </div>
+
+    <section id="services" class="py-20 bg-yb-bg">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+          <span class="text-yb-gold font-bold tracking-wider uppercase text-sm"
+            >Dịch vụ nổi bật</span
+          >
+          <h2
+            class="font-serif text-3xl md:text-5xl font-bold mt-2 text-gray-800"
+          >
+            Giải Pháp Làm Đẹp Toàn Diện
+          </h2>
+          <div class="w-24 h-1 bg-yb-gold mx-auto mt-6"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div
+            class="bg-white rounded-2xl shadow-xl overflow-hidden group hover:shadow-2xl transition duration-300 transform hover:-translate-y-2"
+          >
+            <div class="relative h-64 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1560750588-73207b1ef5b8?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                alt="Skin Care"
+                class="w-full h-full object-cover transition duration-500 group-hover:scale-110"
+              />
+              <div
+                class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition duration-300"
+              ></div>
+            </div>
+            <div class="p-8 text-center">
+              <h3 class="font-serif text-2xl font-bold mb-3 text-gray-800">
+                Triệt Lông Vĩnh Viễn
+              </h3>
+              <p class="text-gray-600 mb-6 text-sm leading-relaxed">
+                Công nghệ Nano Light hiện đại nhất, không đau rát, bảo hành trọn
+                đời.
+              </p>
+              <a
+                href="#"
+                class="text-yb-gold font-semibold hover:text-yb-gold-dark inline-flex items-center gap-2"
+              >
+                Xem chi tiết <i class="fas fa-arrow-right text-xs"></i>
+              </a>
+            </div>
+          </div>
+
+          <div
+            class="bg-white rounded-2xl shadow-xl overflow-hidden group hover:shadow-2xl transition duration-300 transform hover:-translate-y-2 border-t-4 border-yb-gold"
+          >
+            <div class="relative h-64 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                alt="Massage"
+                class="w-full h-full object-cover transition duration-500 group-hover:scale-110"
+              />
+            </div>
+            <div class="p-8 text-center">
+              <h3 class="font-serif text-2xl font-bold mb-3 text-gray-800">
+                Điều Trị Mụn Chuẩn Y Khoa
+              </h3>
+              <p class="text-gray-600 mb-6 text-sm leading-relaxed">
+                Phác đồ điều trị cá nhân hóa 1:1 với bác sĩ da liễu, cam kết
+                hiệu quả.
+              </p>
+              <a
+                href="#"
+                class="text-yb-gold font-semibold hover:text-yb-gold-dark inline-flex items-center gap-2"
+              >
+                Xem chi tiết <i class="fas fa-arrow-right text-xs"></i>
+              </a>
+            </div>
+          </div>
+
+          <div
+            class="bg-white rounded-2xl shadow-xl overflow-hidden group hover:shadow-2xl transition duration-300 transform hover:-translate-y-2"
+          >
+            <div class="relative h-64 overflow-hidden">
+              <img
+                src="https://theaic.vn/wp-content/uploads/2021/08/RF-giam-beo.jpeg"
+                alt="Body Care"
+                class="w-full h-full object-cover transition duration-500 group-hover:scale-110"
+              />
+            </div>
+            <div class="p-8 text-center">
+              <h3 class="font-serif text-2xl font-bold mb-3 text-gray-800">
+                Giảm Béo Công Nghệ Cao
+              </h3>
+              <p class="text-gray-600 mb-6 text-sm leading-relaxed">
+                Đánh tan mỡ thừa vùng bụng, đùi, bắp tay. Không xâm lấn, không
+                nghỉ dưỡng.
+              </p>
+              <a
+                href="#"
+                class="text-yb-gold font-semibold hover:text-yb-gold-dark inline-flex items-center gap-2"
+              >
+                Xem chi tiết <i class="fas fa-arrow-right text-xs"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row items-center gap-12">
+          <div class="w-full md:w-1/2">
+            <img
+              src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80"
+              alt="Modern Spa"
+              class="rounded-2xl shadow-2xl"
+            />
+          </div>
+          <div class="w-full md:w-1/2">
+            <h2
+              class="font-serif text-3xl md:text-4xl font-bold mb-6 text-gray-800"
+            >
+              Trải Nghiệm Đặt Lịch Thông Minh <br />
+              Với Trợ Lý AI
+            </h2>
+            <p class="text-gray-600 mb-6 leading-relaxed">
+              Hệ thống website của YB Spa được tích hợp công nghệ AI Chatbot
+              tiên tiến nhất. Bạn có thể:
+            </p>
+            <ul class="space-y-4 mb-8">
+              <li class="flex items-center gap-3">
+                <i class="fas fa-check-circle text-yb-gold text-xl"></i>
+                <span class="text-gray-700"
+                  >Tra cứu bảng giá dịch vụ tức thì.</span
+                >
+              </li>
+              <li class="flex items-center gap-3">
+                <i class="fas fa-check-circle text-yb-gold text-xl"></i>
+                <span class="text-gray-700"
+                  >Đặt lịch hẹn nhanh chóng 24/7.</span
+                >
+              </li>
+              <li class="flex items-center gap-3">
+                <i class="fas fa-check-circle text-yb-gold text-xl"></i>
+                <span class="text-gray-700"
+                  >Nhận tư vấn sơ bộ về tình trạng da.</span
+                >
+              </li>
+            </ul>
+            <div
+              class="p-4 bg-yb-bg rounded-lg border border-yb-gold/20 flex items-start gap-4"
+            >
+              <div class="bg-white p-2 rounded-full shadow-sm text-yb-gold">
+                <i class="fas fa-arrow-right text-xl"></i>
+              </div>
+              <div>
+                <p class="font-bold text-gray-800">Thử ngay bên dưới!</p>
+                <p class="text-sm text-gray-600">
+                  Nhấn vào biểu tượng chat màu vàng ở góc phải màn hình.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="bg-gray-900 text-white pt-16 pb-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+          <div>
+            <div class="flex items-center mb-6">
+              <img
+                src="https://ybspa.vn/wp-content/uploads/cropped-vang-den-e1664182646629.png"
+                alt="Logo"
+                class="h-10 w-auto brightness-0 invert"
+              />
+              <span class="ml-3 font-serif text-xl font-bold">YB SPA</span>
+            </div>
+            <p class="text-gray-400 text-sm leading-relaxed mb-6">
+              Hệ thống thẩm mỹ viện quốc tế chuẩn 5 sao. Nơi tôn vinh vẻ đẹp
+              Việt với công nghệ hiện đại hàng đầu thế giới.
+            </p>
+            <div class="flex space-x-4">
+              <a
+                href="#"
+                class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-yb-gold transition duration-300"
+                ><i class="fab fa-facebook-f"></i
+              ></a>
+              <a
+                href="#"
+                class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-yb-gold transition duration-300"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a
+                href="#"
+                class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-yb-gold transition duration-300"
+                ><i class="fab fa-youtube"></i
+              ></a>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="text-lg font-bold mb-6 font-serif">Liên Kết Nhanh</h4>
+            <ul class="space-y-3 text-gray-400 text-sm">
+              <li>
+                <a href="#" class="hover:text-yb-gold transition">Về YB Spa</a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-yb-gold transition"
+                  >Đội ngũ bác sĩ</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-yb-gold transition">Tuyển dụng</a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-yb-gold transition"
+                  >Chính sách bảo mật</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="text-lg font-bold mb-6 font-serif">Dịch Vụ</h4>
+            <ul class="space-y-3 text-gray-400 text-sm">
+              <li>
+                <a href="#" class="hover:text-yb-gold transition"
+                  >Triệt lông vĩnh viễn</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-yb-gold transition"
+                  >Tắm trắng phi thuyền</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-yb-gold transition"
+                  >Điều trị nám, tàn nhang</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-yb-gold transition"
+                  >Phun xăm thẩm mỹ</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="text-lg font-bold mb-6 font-serif">Liên Hệ</h4>
+            <ul class="space-y-4 text-gray-400 text-sm">
+              <li class="flex items-start gap-3">
+                <i class="fas fa-map-marker-alt mt-1 text-yb-gold"></i>
+                <span>123 Đường Nguyễn Văn Cừ, Quận 5, TP.HCM</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <i class="fas fa-phone-alt text-yb-gold"></i>
+                <span>1900 123 456</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <i class="fas fa-envelope text-yb-gold"></i>
+                <span>cskh@ybspa.vn</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div
+          class="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm"
+        >
+          <p>
+            &copy; 2024 YB Spa Luxury. All rights reserved. Demo by 3Do Corp.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      function openChat() {
+        const widgetBtn = document.getElementById("yb-toggle");
+        if (widgetBtn) {
+          widgetBtn.click();
+        } else {
+          alert("Widget đang tải, vui lòng đợi giây lát...");
+        }
+      }
+    </script>
+
+    <script src="https://3docorp.id.vn/rental/api/month-plan/yb-spa-widget.min.js?api_key=$2y$10$zI97n4Dywxq5sby6QTydse5k&shop_identity_key=Zt6FqL9sVb2Hk3NwP4xR7eT0uJ8!aC5yD1QfGzM"></script>
+  </body>
+</html>
